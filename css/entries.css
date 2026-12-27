@@ -1,0 +1,134 @@
+*{box-sizing:border-box}html,body{height:100%;margin:0;overflow:hidden;background:#fff}:root{--safe:env(safe-area-inset-bottom,0px);--out:cubic-bezier(.23,1,.32,1);--drawer:cubic-bezier(.32,.72,0,1)}
+.screen{--k:1;position:relative;width:100%;height:100dvh;overflow:hidden;isolation:isolate}#sheet{z-index:3}
+
+/* the statue and its tile. --s scales all of it, so every copy is the same picture */
+.mk{pointer-events:none;position:relative;flex:none;display:block;width:calc(45px*var(--s));height:calc(48px*var(--s))}.mk1{position:absolute;left:0;top:0;width:45px;height:48px;transform:scale(var(--s));transform-origin:0 0}
+.mk2{position:absolute;inset:0;overflow:hidden;border-radius:12px;background:#fafafa;box-shadow:inset 0 0 0 1px #f0f0f0}
+.mk img{position:absolute;display:block;max-width:none;width:74.770px;height:112.150px;transform:scaleX(-1)}.mk2 img{left:-12.900px;top:-35.600px}.mk3{position:absolute;left:8.100px;top:-35.600px;width:32.800px;height:61.600px;overflow:hidden}.mk3 img{left:-21px;top:0}
+.mk .glow{position:absolute;left:-66.300px;top:-28.500px;width:166.740px;height:104.760px;background:url(../img/marco/glow.svg) 0 0/100% 100%;transform:rotate(10.960deg)}.mk .sky{position:absolute;left:-6px;top:-20.400px;width:61.920px;height:48.420px;background:url(../img/marco/top.svg) 0 0/100% 100%;transform:scaleY(-1)}
+
+/* the row between tickets. One button, quieter than a ticket: a line, not a shadow */
+.app .mrow{display:flex;align-items:center;gap:12px;width:100%;padding:12px 10px 12px 12px;border-radius:16px;background:#fff;box-shadow:inset 0 0 0 1px #e2e2e2;text-align:left;transition:transform .16s var(--out),background-color .16s ease}
+.mrow .mt{flex:1;min-width:0}.mrow b{display:block;font-weight:500;font-size:16px;line-height:22px;color:#222}.mrow i{display:block;font-style:normal;font-size:14px;line-height:19px;color:#5c5c5c;text-wrap:pretty}.mrow .cv{flex:none;color:#5c5c5c}
+.app .mrow:active{transform:scale(.98);background:#f8f7fa}.app :is(.btn,.mid>.all):active{transform:scale(.98)}.app .btn{transition:transform .16s var(--out)}
+
+/* the row in colour (Figma 9:11541): white behind the words, the banner's blue and mint rising from below, and the statue on the right, his head above the edge.
+   Same soft shadow as a ticket, because the top is white on a white page */
+.mcard{position:relative;border-radius:16px;background:#fff;box-shadow:0 1px 6px 1px #1111111a,0 1px 4px #1111110d;isolation:isolate}
+.mwash{position:absolute;inset:0;z-index:-1;overflow:hidden;border-radius:16px;opacity:.9}.mwash i{position:absolute}
+.mwash i:nth-child(1){left:50%;bottom:-196px;width:614.090px;height:382.650px;margin-left:-322px;background:url(../img/marco/banner-glow.svg) 0 0/100% 100%;transform:rotate(10.960deg)}
+.mwash i:nth-child(2){right:-196px;top:-66px;width:542.300px;height:496.950px;background:url(../img/marco/banner-sky.svg) 0 0/100% 100%;transform:scaleY(-1)}
+.app .mcard .mrow{display:block;padding:16px 98px 14px 16px;background:none;box-shadow:none}.mcard .mrow::after{content:"";position:absolute;inset:0;border-radius:16px}.app .mcard .mrow:active{transform:none;background:none}.mcard{transition:transform .16s var(--out)}.mcard:has(.mrow:active){transform:scale(.98)}.app .mcard :focus-visible,.app .rb:focus-visible{outline-color:#222}
+.mcard .mrow b{font-size:17px;letter-spacing:-.1px}.mcard .mrow i{margin-top:1px;font-size:15px;line-height:20px;color:#444}
+.mst{position:absolute;right:0;bottom:0;width:138px;height:calc(100% + 12px);overflow:hidden;border-radius:0 0 16px;pointer-events:none}.mst img{position:absolute;right:0;top:-62px;display:block;max-width:none}
+/* the questions end before the statue, so nothing runs into him */
+.exs{position:relative;margin-right:92px;overflow:auto hidden;overscroll-behavior-x:contain;scroll-padding-inline:16px 24px;padding-bottom:12px;scrollbar-width:none;-webkit-mask:linear-gradient(90deg,#0000,#000 14px calc(100% - 24px),#0000);mask:linear-gradient(90deg,#0000,#000 14px calc(100% - 24px),#0000)}.exs::-webkit-scrollbar{display:none}
+.ext{display:flex;gap:6px;width:max-content;padding:0 24px 0 16px}
+.app .eq{position:relative;flex:none;height:32px;padding:0 12px 1px;border-radius:16px;background:#ffffffd9;color:#222;font-weight:300;font-size:14px;line-height:16px;white-space:nowrap;transition:transform .16s var(--out)}.eq::after{content:"";position:absolute;inset:0 0 -12px}.app .eq:active{background:#fff;transform:scale(.96)}.app .eq:focus-visible{outline-offset:-2px}
+
+@keyframes arm{from{pointer-events:none}} /* it can be tapped once it has arrived */
+/* the rail. The page gives up 48px the moment it arrives; what you're reading stays where it is */
+.rail2{position:relative;flex:none;height:0;overflow:clip;overflow-clip-margin:0;background:#fff;visibility:hidden}.app[data-rail="1"] .rail2{height:48px;visibility:visible;box-shadow:0 -.5px #0000001f}
+.app .rb{display:flex;align-items:center;gap:10px;width:100%;height:48px;padding:0 14px 0 16px;font-weight:500;font-size:15px;line-height:20px;color:#222;transform:translateY(100%);transition:transform .24s var(--drawer),background-color .16s ease}.app[data-rail="1"] .rb{transform:none}.rb>span:nth-child(2){flex:1;min-width:0}.rb>svg{flex:none;color:#5c5c5c}.app .rb:active{background:#f8f7fa}
+.app .rb:focus-visible{outline-offset:-3px}
+
+/* View all experiences as an up chevron on the left, so the right belongs to Marco. font-size 0 keeps its words for screen readers. */
+body .app .mid>.all{left:16px;bottom:17px;width:44px;height:44px;margin:0;padding:0;justify-content:center;gap:0;font-size:0;border:0;border-radius:22px;background:#fff;color:#222;box-shadow:0 0 0 .5px #0000001f,0 6px 14px -4px #0000003d}
+body .mid>.all svg{width:20px;height:20px}body .mid>.all svg [stroke]{stroke:#222}body .mid>.all svg [fill]:not([fill=none]){fill:#222}
+
+/* the page's buttons */
+.hd .logo{flex:none;height:44px}
+.hd button{position:relative}.hd .s::after,.hd .m::after{content:"";position:absolute;inset:-14px}.hd .m::after{right:-16px}.app .hd .l{font-weight:500}.hd .l::after{content:"";position:absolute;inset:-12px 0}
+.app .inf{position:relative;height:16px}.inf::after{content:"";position:absolute;inset:-14px}
+.dates button{position:relative}.dates button::after{content:"";position:absolute;inset:-6px -1px}
+.car{display:flex;height:100%;overflow:auto hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none}.car::-webkit-scrollbar{display:none}.pic .car img{flex:0 0 100%;width:100%;scroll-snap-align:center;scroll-snap-stop:always}.pic::after,.pic em,.dots{pointer-events:none}
+.dots i,.dots i:first-child{width:6px;background:#ffffff80;transition:width .2s var(--out),background-color .2s ease}.dots i.on{width:24px;background:#fff}
+.app :focus-visible,.ns :focus-visible{outline:2px solid #7a3cff;outline-offset:2px}.car:focus-visible{outline-offset:-3px}.npanel:focus-visible,.panel:focus-visible{outline:0!important}
+
+/* the greeting waits until your question has landed */
+.ms .thread{transition:opacity .16s ease}.ms[data-wait="1"] .thread{opacity:0;transition:none}
+/* Marco's sheet: naming the ticket */
+.ms header small{display:block;font-size:13px;line-height:16px;color:var(--ink2)}.ms header[data-tk="1"] b{padding-top:14px}.ms header:not([data-tk="1"]) small{display:none}
+.tkrow{display:flex;gap:12px;align-items:center;margin:0 20px 18px}.tkrow img{width:52px;height:52px;border-radius:10px;object-fit:cover}.tkrow span{flex:1;min-width:0;font-size:15px;line-height:20px}.tkrow b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-weight:500}.tkrow i{font-style:normal;font-size:14px;color:var(--ink2)}.tkrow .n{font-size:inherit!important}
+
+/* a ticket in an answer: tap it to see its card, or go straight to dates. One ticket gets the page's main button, two get equal quiet ones */
+.ms .bk{display:flex;align-items:center;padding-right:20px}.ms .bk .tix{flex:1;min-width:0;padding-right:10px}.ms .bk .tix::before{right:0}
+.ms .bk .cta{position:relative;flex:none;height:36px;padding:0 12px;border-radius:10px;background:#f3e9ff;color:#6600cc;font-weight:500;font-size:14px;line-height:36px;white-space:nowrap;transition:transform .16s var(--out)}.ms .bk[data-one="1"] .cta{background:#8000ff;color:#fff}.bk .cta::after{content:"";position:absolute;inset:-4px 0}.ms .bk .cta:active{transform:scale(.97)}
+
+/* Headout's own sheets */
+.ns{position:absolute;inset:0;z-index:2;visibility:hidden;font:300 14px/20px "Halyard Text",-apple-system,sans-serif;color:#444;transition:visibility 0s .24s;-webkit-font-smoothing:antialiased}.ns[data-on="1"]{visibility:visible;transition-delay:0s}
+.ns button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;touch-action:manipulation}.ns :is(p,h2,h3,ul){margin:0;padding:0}.ns i{font-style:normal}
+.nscrim{position:absolute;inset:0;background:#000;opacity:0;transition:opacity .2s ease}.ns[data-on="1"] .nscrim{opacity:.5}
+.npanel{position:absolute;left:0;right:0;bottom:0;max-height:86%;display:flex;flex-direction:column;background:#fff;border-radius:20px 20px 0 0;transform:translateY(100%);transition:transform .2s var(--out)}.ns[data-on="1"] .npanel{transform:none;transition:transform .28s var(--drawer)}
+.npanel header{display:flex;align-items:center;justify-content:space-between;padding:8px 6px 4px 16px}.npanel h2{font-weight:600;font-size:18px;line-height:24px;color:#222}.ns .nx{width:44px;height:44px;display:grid;place-items:center}
+.nbody{overflow-y:auto;overscroll-behavior:contain;padding:4px 16px 20px}.npanel footer{display:flex;align-items:center;gap:16px;min-height:72px;padding:12px 16px calc(12px + var(--safe));border-top:1px solid #e2e2e2}.ns .btn{flex:1;height:48px;border-radius:12px;background:#8000ff;color:#fff;font-weight:500;font-size:16px;text-align:center}.np b{display:block;font-size:17px;font-weight:500;color:#222}
+.nt{color:#222;font-weight:500}.wk,.cal{display:grid;grid-template-columns:repeat(7,1fr);text-align:center}.wk{margin-top:12px;color:#666}.nbody h3{margin:16px 0 4px;font-weight:600;font-size:16px;color:#222}.ns .day{height:44px;border-radius:10px;font-weight:500;color:#222}.ns .day:disabled{color:#b5b5b5;cursor:default}.ns .day[aria-pressed]{background:#8000ff;color:#fff}.nn{padding-top:14px!important;color:#666}
+.nimg{display:block;width:100%;height:180px;object-fit:cover;border-radius:12px;margin-bottom:12px}.nbody .nh{margin:4px 0 0;font-size:18px;line-height:24px}.nbody ul{display:flex;flex-wrap:wrap;gap:2px 14px;margin:8px 0 18px;list-style:none}.ns svg{display:block;flex:none}
+
+/* stand-in keyboard */
+.keys{position:absolute;z-index:4;left:0;right:0;bottom:0;height:266px;padding:10px 4px 0;background:#e3e1e8;transform:translateY(102%);display:grid;grid-template-rows:repeat(4,42px);gap:11px;align-content:start;pointer-events:none;color:#1b1722}.keys:empty{display:none}
+.keys div{display:flex;justify-content:center;gap:6px}.keys i{flex:0 1 32.700px;font:400 21px/42px -apple-system,sans-serif;text-align:center;background:#fff;border-radius:6px;box-shadow:0 1px #0000002e}.keys .w{flex-basis:43px;font-size:17px;background:#c9c6d1}.keys .w2{flex:0 0 88px;font-size:15px;background:#c9c6d1}.keys .sp{flex:1;max-width:182px;font-size:15px}.keys .b{background:#1b1722;color:#fff}
+
+@media(hover:hover) and (pointer:fine){.app .mrow:hover{box-shadow:inset 0 0 0 1px #a9a4b2}}
+@media(prefers-reduced-motion:reduce){.app *,.ns,.ns *,.ms .cta{transition-duration:0s!important;transition-delay:0s!important}.app :active,.ns :active{transform:none!important}@keyframes in{from{opacity:0}}.ms[data-open="1"] .panel,.ns[data-on="1"] .npanel{animation:in .16s ease}}
+
+/* ---- the command bar. A white card like the tickets, in a row of its own: 8, 48, 8. It belongs to the page, so no line on top: the list fades out under it */
+.crow{flex:none;height:0;background:#fff}.app[data-bar="1"] .crow{height:var(--crow,64px)}
+body[data-v^="bar"] #sheet{z-index:1}body[data-v^="bar"] #sheet[data-full="1"]{z-index:3}body[data-v^="bar"] .ns{z-index:2}body[data-v^="bar"] .screen{overflow:clip}
+.cb{transition:opacity .2s ease,transform .24s var(--out),visibility 0s}.cb[data-on="0"]{opacity:0;transform:translateY(10px);visibility:hidden}.cb[data-on="1"]{animation:arm .24s step-end}
+body[data-v="bar-now"] .cb{transition:none;animation:none}
+.cb .deck{position:absolute;left:0;right:0;bottom:0;background:#fff;will-change:transform}.cb .deck::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:16px;background:linear-gradient(#fff0,#fff);pointer-events:none}
+.ms.cb .card{left:var(--side);right:var(--side);will-change:transform;box-shadow:0 0 0 .5px #1111111f,0 1px 6px 1px #1111111a,0 1px 4px #1111110d;transition:box-shadow .16s ease}
+.ms.cb[data-focus="1"] .card{box-shadow:0 0 0 1px #b9b4c2,0 2px 10px 1px #1111111f}.ms.cb[data-full="1"] .card{box-shadow:inset 0 0 0 1px #e2e2e2}.ms.cb[data-full="1"][data-focus="1"] .card{box-shadow:inset 0 0 0 1px #b9b4c2}
+.cb .me{position:absolute;left:7px;bottom:calc(var(--h)/2 - 18px);pointer-events:none}
+.ms.cb textarea,.ms.cb .ph{left:52px}.ms.cb textarea{width:calc(100% - 56px - var(--h))}.ms.cb .ph{right:52px;top:calc(var(--h)/2 - 12px);display:flex;overflow:hidden;color:#666;white-space:pre}.cb .ph span{flex:none}.cb .ph span:first-child{flex:0 1 auto;overflow:hidden;text-overflow:ellipsis}
+.ms.cb[data-rest="1"]:not([data-has="1"]) .ph{right:12px}
+/* resting with a draft: one line, cut with an ellipsis. The real text is still in the field */
+.ms.cb[data-draft="1"] .ph{opacity:1;color:#1b1722}.cb[data-draft="1"] textarea{color:transparent}
+.ms.cb .q{left:calc(var(--side) + 52px);right:calc(var(--side) + 52px)}.ms.cb .q.up{margin-right:-32px}
+/* the right-hand button: nothing at rest, send while you write, a way back once there is a chat */
+.cb[data-rest="1"] .go{opacity:0;transform:scale(.9);pointer-events:none}.cb .go{transition:opacity .14s ease,background-color .16s ease,color .16s ease,transform .16s var(--out)}
+.cb .chat{position:absolute;right:6px;top:calc(var(--h)/2 - 18px);width:36px;height:36px;display:grid;place-items:center;border-radius:10px;color:#444;opacity:0;transform:scale(.9);pointer-events:none;transition:opacity .14s ease,transform .16s var(--out),background-color .12s ease}.cb .chat::after{content:"";position:absolute;inset:-6px}
+.cb[data-rest="1"][data-has="1"] .chat{opacity:1;transform:none;pointer-events:auto}.cb[data-rest="1"] .chat:active{background:#f2f0f5;transform:scale(.94)}
+.cb[data-fresh="1"] .chat{background:#8000ff;color:#fff}
+.cb .chat:focus-visible{outline:2px solid #222;outline-offset:-1px}
+.ms.cb[data-fly="1"] .ph{opacity:0;transition:none}.ms.cb[data-fly="0"] .ph{transition:opacity .16s ease}
+#sheet.cb{overflow:clip}
+/* questions to start with. On the same white as the field, so nothing on the page shows through or sits under them */
+.cb .starts{position:absolute;left:var(--side);right:var(--side);bottom:0;height:44px;display:flex;align-items:center;gap:8px;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .1s ease,visibility 0s .1s;will-change:transform}
+.cb[data-starts="1"] .starts{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .16s var(--out)}
+.cb .st{position:relative;flex:1 1 auto;height:36px;padding:0 8px;text-align:center;border-radius:12px;background:#fff;box-shadow:inset 0 0 0 1px #e2e2e2;color:#444;font-size:14px;line-height:36px;white-space:nowrap;touch-action:manipulation;transition:transform .16s var(--out),background-color .12s ease}
+.cb .st::after{content:"";position:absolute;inset:-4px}.cb .st:active{transform:scale(.96);background:#f6f5f8}.cb .st:focus-visible{outline:2px solid #222;outline-offset:1px}
+@media(prefers-reduced-motion:reduce){.cb .starts,.cb[data-starts="1"] .starts,.cb .st{transition:none}.cb .st:active{transform:none}}
+/* ---- the two directions */
+/* the resting field shows where the text goes: a still text cursor, exactly where the real one appears. Gone when a tap would do something other than type */
+.ms.cb .ph{left:49px;padding-left:3px}.cb .ph::before{content:"";position:absolute;left:0;top:2px;width:1.5px;height:20px;border-radius:1px;background:#8b8595;opacity:0}.cb[data-edit="1"] .ph::before{opacity:1}
+/* only the chat inside the sheet scrolls, never the layer that holds it */
+body[data-v="row-rail"] :is(#sheet,.screen){overflow:clip}
+.app .rs{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* ---- where the two directions part ways, once you've asked */
+/* Command bar: the field grows into its answer. One card, one edge, a hairline between what he said and where you write. Same shadow as the resting field, so it reads as that field, taller */
+.ms.cb .panel{background:#fff;box-shadow:0 0 0 .5px #1111111f,0 1px 6px 1px #1111111a,0 1px 4px #1111110d;will-change:transform,height}
+.ms.cb[data-open="1"]:not([data-full="1"]) .card{border-radius:0 0 var(--r) var(--r);box-shadow:inset 0 1px #ececef}
+.ms.cb .scrim,.ms.cb[data-open="1"] .scrim{pointer-events:none}.ms.cb[data-full="1"] .scrim{pointer-events:auto}
+.ms.cb canvas{right:auto}
+.ms.cb .scroll{overflow-anchor:none;padding-top:0}.ms.cb[data-old="0"] .old{display:none}
+.ms.cb .turn{padding-top:12px}.ms.cb .tq{padding-right:100px}.ms.cb .old .turn+.turn,.ms.cb .old:not(:empty)+.now .turn{padding-top:20px}.ms.cb[data-old="0"] .old:not(:empty)+.now .turn{padding-top:12px}.ms.cb[data-old="0"] .old:not(:empty)+.now::before{display:none}
+.ms.cb .say{padding-bottom:8px}.ms.cb .tix{padding-top:5px;padding-bottom:5px}.ms.cb .src{padding:4px 20px 2px}
+.ms.cb header{height:44px;background:linear-gradient(#fff 70%,#fff0)}.ms.cb header:not([data-over="1"]){background:none}.ms.cb[data-full="1"] header{height:60px}
+.ms.cb header b{opacity:0;transition:opacity .16s ease}.ms.cb[data-full="1"] header b{opacity:1}
+.ms.cb .grab{top:5px}.ms.cb[data-full="1"] .grab{top:8px}
+.ms.cb :is(.x,.big){top:4px;color:#6f6a78;border-radius:10px}.ms.cb[data-full="1"] .x{top:12px}.ms.cb .x{right:6px}
+.cb .big{position:absolute;right:46px;width:40px;height:40px;display:grid;place-items:center;transition:opacity .14s ease}.cb .big::after{content:"";position:absolute;inset:-2px 0}.cb .big svg{transition:transform .14s var(--out)}.cb .big:active svg{transform:scale(.88)}.cb[data-full="1"] .big{opacity:0;pointer-events:none}
+
+/* Always there: somewhere you go. An opening of its own, tickets side by side, and more to ask next */
+body[data-v="row-rail"] .ms .now:has(.hello){flex:1;display:flex}.hello:has(.greet){flex:1;display:flex;flex-direction:column}
+.ms .greet{flex:1;padding:16px 20px 24px}.greet h2{margin:0;max-width:300px;font:500 28px/34px "Halyard Display";letter-spacing:-.01em;color:#222;text-wrap:balance}.ms .hello .greet p{max-width:310px;margin-top:10px!important;padding:0;font-weight:400;font-size:16px;line-height:24px;letter-spacing:0;color:var(--ink2);text-wrap:pretty}
+.ms .greet~.row{border-radius:0}.ms .greet~.row+.row::after{content:"";position:absolute;left:20px;right:20px;top:0;height:.5px;background:#1b0e301f}
+.ms .cmp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 16px;padding:2px 20px 6px}
+.cmp .tix{display:block;padding:0}.cmp .tix::before{inset:-6px}.cmp .tix img{display:block;width:100%;height:84px;border-radius:12px}.cmp .tix span{display:block}.cmp .tix>span{margin-top:8px}.cmp .tix i{display:block}.cmp .tix .n{display:inline}
+.cmp .k{grid-column:1/-1;margin-top:10px!important;padding-top:8px;border-top:.5px solid #1b0e301f;font-size:13px;line-height:16px;color:var(--ink2)}.cmp .v{padding-top:2px;font-size:15px;line-height:20px;font-weight:500;text-wrap:balance}.cmp .v[data-no="1"]{font-weight:400;color:var(--ink2)}
+.ms .cmp .cta{position:relative;height:40px;margin:10px 0 4px;border-radius:10px;background:#f3e9ff;color:#6600cc;font-weight:500;font-size:14px;line-height:40px;text-align:center;white-space:nowrap;transition:transform .16s var(--out)}.cmp .cta::after{content:"";position:absolute;inset:-3px 0}.ms .cmp .cta:active{transform:scale(.97)}
+/* what scrolls fades out before it reaches the portrait */
+body[data-v="row-rail"] .ms .scroll{-webkit-mask-image:linear-gradient(to top,#0000 12px,#000 32px);mask-image:linear-gradient(to top,#0000 12px,#000 32px)}

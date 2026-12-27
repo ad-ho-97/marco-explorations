@@ -1,0 +1,79 @@
+/* Marco's composer. Two surfaces: the white card you write in, and the sheet that slides out from behind it.
+   Positions are set by js/composer.js. Everything adjustable is a variable set by js/settings.js. */
+@font-face{font-family:"Halyard Text";src:url(../fonts/HalyardText-Regular.otf);font-weight:400;font-display:block}
+@font-face{font-family:"Halyard Text";src:url(../fonts/HalyardText-Medium.otf);font-weight:500;font-display:block}
+.mc{--ink:#1b1722;--ink2:#5f596b;--k:1;--out:cubic-bezier(.23,1,.32,1);position:absolute;left:var(--side);right:var(--side);bottom:0;height:0;color:var(--ink);font:400 var(--fs)/24px "Halyard Text",-apple-system,sans-serif;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+.mc *{box-sizing:border-box}.mc p{margin:0}.mc button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;text-align:left;cursor:pointer;touch-action:manipulation}
+.mc .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* the sheet */
+.mc .sheet{position:absolute;left:0;right:0;bottom:0;overflow:hidden;background:#fcfbfd;touch-action:none;user-select:none;-webkit-user-select:none;will-change:height}
+.mc .shade{position:absolute;left:0;right:0;bottom:0;pointer-events:none;box-shadow:0 0 0 .5px rgb(27 14 48/calc(.1*var(--sh))),0 1px 2px rgb(27 14 48/calc(.05*var(--sh))),0 8px 20px -6px rgb(27 14 48/calc(.1*var(--sh))),0 28px 56px -16px rgb(27 14 48/calc(.18*var(--sh)))}
+.mc canvas{position:absolute;left:0;bottom:0;width:100%;height:600px;pointer-events:none}
+.mc .body{position:absolute;left:0;right:0;padding:0 var(--gap)}
+.mc .rows{padding:8px 0}
+.mc .row{position:relative;display:block;width:100%;min-height:44px;padding:10px 20px;border-radius:14px;transition:opacity calc(160ms*var(--k)) ease}
+.mc .row::before{content:"";position:absolute;inset:0 4px;border-radius:12px;background:#1b172209;opacity:0;transition:opacity calc(120ms*var(--k)) ease}
+.mc .row:active::before{opacity:1}
+.mc .gone{visibility:hidden}
+
+.mc .step{position:absolute;left:0;right:0;padding:0 calc(20px + var(--gap)) 16px;color:var(--ink2);transition:opacity calc(200ms*var(--k)) ease,transform calc(260ms*var(--k)) var(--out),filter calc(200ms*var(--k)) ease}
+.mc .step.in{opacity:0;transform:translateY(8px);filter:blur(3px)}.mc .step.out{opacity:0;transform:translateY(-8px);filter:blur(3px)}
+
+.mc .step.fast{transition-duration:calc(90ms*var(--k))}
+.mc .ans{padding:6px 0 8px}
+.mc .say{padding:0 20px 14px;text-wrap:pretty}.mc .say b,.mc .n{font-weight:500}
+.mc .tix{display:flex;align-items:center;gap:12px;width:100%;padding:8px 20px;position:relative}
+.mc .tix::before{content:"";position:absolute;inset:0 4px;border-radius:14px;background:#1b172209;opacity:0;transition:opacity calc(120ms*var(--k)) ease}.mc .tix:active::before{opacity:1}
+.mc .tix img{flex:none;width:44px;height:44px;border-radius:10px;object-fit:cover;outline:1px solid #0000000f;outline-offset:-1px}
+.mc .tix span{flex:1;min-width:0;line-height:20px;font-size:15px}.mc .tix b{display:block;font-weight:500}.mc .tix i{font-style:normal;color:var(--ink2);font-size:14px}
+.mc .tix svg{flex:none;color:#a29cad}
+.mc .src{padding:8px 20px 6px;font-size:12px;line-height:16px;color:#7b7685}
+
+.mc .x{position:absolute;right:calc(var(--gap) + 6px);width:40px;height:40px;display:grid;place-items:center;color:#8b8595;opacity:0;pointer-events:none;transition:opacity calc(160ms*var(--k)) ease}
+.mc .x::after{content:"";position:absolute;inset:-2px}.mc .x.on{opacity:1;pointer-events:auto}.mc .x svg{transition:transform calc(140ms*var(--k)) var(--out)}.mc .x:active svg{transform:scale(.88)}
+
+/* the card */
+.mc .card{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:var(--r);overflow:hidden;cursor:text;transition:box-shadow calc(200ms*var(--k)) ease;box-shadow:0 0 0 .5px rgb(27 14 48/calc(.14*var(--sh))),0 1px 2px rgb(27 14 48/calc(.07*var(--sh))),0 4px 12px -2px rgb(27 14 48/calc(.08*var(--sh)))}
+.mc[data-focus="1"] .card{box-shadow:0 0 0 .5px rgb(27 14 48/calc(.24*var(--sh))),0 1px 2px rgb(27 14 48/calc(.08*var(--sh))),0 6px 16px -2px rgb(27 14 48/calc(.11*var(--sh)))}
+.mc textarea,.mc .ph,.mc .q{position:absolute;left:20px;right:calc(var(--h) + 4px);margin:0;padding:0;font:inherit;overflow-wrap:anywhere;white-space:pre-wrap}
+.mc textarea{top:calc((var(--h) - 24px)/2);height:24px;width:calc(100% - 24px - var(--h));border:0;outline:0;background:none;resize:none;overflow:hidden;color:inherit;caret-color:var(--caret);-webkit-appearance:none;border-radius:0;scrollbar-width:none}
+.mc[data-fly="1"] textarea{color:transparent;caret-color:transparent}
+.mc .ph{top:calc(50% - 12px);color:#7b7685;pointer-events:none;white-space:nowrap;transition:opacity calc(160ms*var(--k)) ease,transform calc(240ms*var(--k)) var(--out)}
+.mc .ph.off{opacity:0;transform:translateY(5px)}.mc[data-text="1"] .ph{opacity:0;transition:none}
+.mc .q{bottom:0;z-index:3;pointer-events:none;visibility:hidden;color:var(--ink);transition:color calc(300ms*var(--k)) ease;will-change:transform}
+.mc .q.on{visibility:visible}.mc .q.up{color:var(--ink2)}
+
+/* send. One button, two icons that trade places */
+.mc .go{position:absolute;right:6px;bottom:6px;width:calc(var(--h) - 12px);height:calc(var(--h) - 12px);border-radius:max(8px,calc(var(--r) - 6px));background:#f2f0f5;color:#918b9b;transition:background-color calc(160ms*var(--k)) ease,color calc(160ms*var(--k)) ease,transform calc(160ms*var(--k)) var(--out)}
+.mc .go::after{content:"";position:absolute;inset:-6px}
+.mc .go[data-on="1"]{background:var(--btn);color:#fff}.mc .go:not([aria-disabled]):active{transform:scale(.94)}
+.mc .go svg{position:absolute;left:50%;top:50%;margin:-10px;transition:opacity calc(160ms*var(--k)) ease,transform calc(220ms*var(--k)) var(--out),filter calc(160ms*var(--k)) ease}
+.mc .go[data-i="send"] .s,.mc .go[data-i="stop"] .a{opacity:0;transform:scale(.5);filter:blur(3px)}
+.mc :focus-visible{outline:2px solid var(--caret);outline-offset:-2px;border-radius:12px}.mc textarea:focus-visible{outline:0}.mc .go:focus-visible{outline-offset:2px;border-radius:max(8px,calc(var(--r) - 6px))}
+.mc[data-pointer="1"] :focus-visible{outline:0}
+@media(hover:hover) and (pointer:fine){.mc .row:hover::before,.mc .tix:hover::before{opacity:1}.mc .x:hover{color:var(--ink)}}
+@media(prefers-reduced-motion:reduce){.mc *{transition-property:opacity,color,background-color!important}}
+
+/* ---- swipe sheet: the same card, with a tall sheet behind it that holds the whole chat */
+.ms{left:0;right:0;top:0;bottom:0;height:auto;pointer-events:none;overflow:hidden}
+.ms>*{pointer-events:auto}.ms>.q,.ms>.sr{pointer-events:none}
+.ms .scrim{position:absolute;inset:0;background:#140c22;opacity:0;pointer-events:none;touch-action:none}.ms[data-open="1"] .scrim{pointer-events:auto}
+.ms .panel{position:absolute;left:0;right:0;bottom:0;overflow:hidden;background:#fcfbfd;border-radius:28px 28px 0 0;box-shadow:0 0 0 .5px #1b0e301a,0 -12px 48px -12px #1b0e3033;will-change:transform}
+.ms .card{left:calc(var(--side) + 53px);right:var(--side);z-index:2;background:#fff;box-shadow:inset 0 0 0 1px #e2e2e2}.ms[data-focus="1"] .card{background:#fff;box-shadow:inset 0 0 0 1px #b9b4c2}
+.ms textarea,.ms .ph{left:12px}.ms textarea{width:calc(100% - 16px - var(--h))}.ms .ph{color:#666}
+.ms .go{background:#ebebeb;color:#929292}.ms .go .a{width:20px;height:20px}
+.ms .mate{position:absolute;left:var(--side);z-index:2;width:45px;height:48px;cursor:pointer;transform-origin:0 0;will-change:transform}
+.ms .q.up{margin-right:-46px}.ms .q{left:calc(var(--side) + 65px);right:calc(var(--side) + var(--h) + 4px)}
+.ms header{user-select:none;-webkit-user-select:none;position:absolute;left:0;right:0;top:0;height:60px;touch-action:none;cursor:grab;text-align:center;background:linear-gradient(#fcfbfd 70%,#fcfbfd00);--gap:4px}.ms header:active{cursor:grabbing}
+.ms header:not([data-over="1"]){background:none}
+.ms header b{display:block;padding-top:22px;font-weight:500;font-size:15px;line-height:20px}
+.ms .grab{position:absolute;left:50%;top:8px;width:36px;height:4px;margin-left:-18px;border-radius:2px;background:#1b172226}
+.ms .x{top:12px}
+.ms .scroll{position:absolute;left:0;right:0;top:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;padding-top:64px;box-sizing:border-box;user-select:none;-webkit-user-select:none}.ms .scroll::-webkit-scrollbar{display:none}
+.ms .thread{min-height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding:0 var(--side)}
+.ms .turn{position:relative;padding-top:20px}.ms .tq{padding:0 calc(var(--h) + 4px) 0 20px;color:var(--ink2);overflow-wrap:anywhere;white-space:pre-wrap}.ms .tq.wait{visibility:hidden}
+.ms .steps{position:relative;height:46px}.ms .steps.leave{position:absolute;left:0;right:0;bottom:0;opacity:0;transition:opacity calc(90ms*var(--k)) ease}
+.ms .step{top:6px;padding:0 20px}.ms .ans{padding-bottom:4px}
+.ms .old .turn:not(:last-child)::after,.ms .old:not(:empty)+.now::before{content:"";display:block;height:.5px;margin:14px 20px 0;background:#1b0e301f}
+.ms .hello p{padding:0 20px 14px;font-weight:500;font-size:22px;line-height:28px;letter-spacing:-.01em}.ms .hello{padding-bottom:4px}

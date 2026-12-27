@@ -1,0 +1,7 @@
+.DS_Store
+node_modules/
+# written by the checks
+qa/*
+!qa/.gitkeep
+# Halyard is a licensed typeface. Add the files locally, see fonts/README.md
+fonts/*.otf

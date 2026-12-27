@@ -1,0 +1,11 @@
+/* Always there while it thinks and answers. The question goes to the top and stays; the light and one line of progress rest on the composer */
+body[data-v="row-rail"] .ms .panel,body[data-v="row-rail"] .ms header[data-over="1"]{background:#fff}
+body[data-v="row-rail"] .ms header[data-over="1"]{background:linear-gradient(#fff 70%,#fff0)}
+/* the light ends inside its own space: softly under the question, and behind the composer */
+body[data-v="row-rail"] .ms canvas{-webkit-mask-image:linear-gradient(#0000,#000 72px calc(100% - 44px),#0000 calc(100% - 14px));mask-image:linear-gradient(#0000,#000 72px calc(100% - 44px),#0000 calc(100% - 14px));will-change:transform}
+body[data-v="row-rail"] .ms .now .steps{position:absolute;left:0;right:0;bottom:0}
+body[data-v="row-rail"] .ms .step{color:var(--ink)}
+.ms .ans .cta{transition:opacity .16s ease,transform .16s var(--out)}.ms .ans .cta.late{opacity:0}
+@media(prefers-reduced-motion:reduce){.ms .ans .cta{transition:none}body[data-v="row-rail"] .ms .steps.leave{display:none}}
+/* between turns: enough room that the line above the latest question is out of the way, under the header */
+body[data-v="row-rail"] .ms .old:not(:empty)+.now::before{margin-bottom:26px}

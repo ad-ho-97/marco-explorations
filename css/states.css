@@ -1,0 +1,21 @@
+/* Every state of Always there, one below the other. The phones are the real phone.html */
+@font-face{font-family:"Halyard Text";src:url(../fonts/HalyardText-Regular.otf);font-weight:400}@font-face{font-family:"Halyard Text";src:url(../fonts/HalyardText-Medium.otf);font-weight:500}
+*{box-sizing:border-box}html{scroll-padding-top:40px}
+body{margin:0;display:grid;grid-template-columns:232px minmax(0,1fr);background:#f4f3f6;color:#1b1722;font:400 15px/22px "Halyard Text",-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,p,ol,ul{margin:0;padding:0}ol,ul{list-style:none}
+nav{position:sticky;top:0;height:100vh;overflow-y:auto;padding:40px 0 24px 24px;font-size:14px;line-height:20px}
+h1{font-size:15px;font-weight:500;padding:0 12px 12px}
+nav li.g{padding:16px 12px 4px;font-size:13px;color:#6b6575}
+nav a{display:block;padding:5px 12px;border-radius:8px;color:#5f5a69;text-decoration:none}nav a[aria-current]{background:#fff;color:#1b1722}
+:focus-visible{outline:2px solid #7a3cff;outline-offset:2px}
+main{padding:40px 40px 120px}
+section{display:grid;grid-template-columns:390px minmax(0,380px);justify-content:center;gap:0 56px;margin-bottom:96px}
+header{grid-column:1/-1;margin-bottom:20px}h2{font-size:22px;line-height:28px;font-weight:500;letter-spacing:-.01em}header p{color:#5f5a69;max-width:60ch;text-wrap:pretty}
+.ph{justify-self:start;position:relative;border-radius:44px;overflow:hidden;background:#fff;box-shadow:0 0 0 .5px #1b0e301f,0 24px 64px -24px #1b0e302e}
+/* a picture, not a prototype: the page scrolls straight past it */
+iframe{display:block;border:0;pointer-events:none}
+.ph p{position:absolute;inset:0;display:grid;place-items:center;background:#fff;color:#6b6575;opacity:0;pointer-events:none;transition:opacity .16s ease}.ph[data-s="wait"] p,.ph[data-s="fail"] p{opacity:1}
+body.plain ul{display:none}body.plain section{grid-template-columns:390px}
+@media(max-width:1160px){section{grid-template-columns:390px}ul{position:static;margin-top:28px;max-width:440px}}
+@media(max-width:760px){body{display:block}nav{display:none}main{padding:24px 0 80px}section{grid-template-columns:minmax(0,1fr)}header,ul{padding:0 20px}.ph{border-radius:0}}
+@media(prefers-reduced-motion:reduce){*{transition-duration:0s!important}}

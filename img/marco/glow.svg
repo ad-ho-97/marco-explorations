@@ -1,0 +1,12 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="166.743" height="104.763" viewBox="0 0 166.743 104.763" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Vector 1249" opacity="0.9" filter="url(#filter0_f_0_7)">
+<path d="M29.146 41.9219L27.4144 43.556C25.2352 45.6126 24 48.4765 24 51.4729V69.8774C24 75.8893 28.8736 80.7629 34.8855 80.7629H131.858C137.87 80.7629 142.743 75.8893 142.743 69.8774V34.8863C142.743 28.5187 137.302 23.5106 130.956 24.0382L129.031 24.1982C126.067 24.4446 123.332 25.8934 121.464 28.2076L113.831 37.66C112.818 38.9144 111.539 39.9281 110.087 40.6279L88.8635 50.8535C88.1705 51.1874 87.5149 51.5938 86.9076 52.0659L80.8784 56.7527C78.4793 58.6177 75.4098 59.395 72.4121 58.8966L57.3311 56.3891C54.0217 55.8388 51.1509 53.7934 49.5501 50.8451L46.1835 44.6446C42.7742 38.3655 34.3425 37.018 29.146 41.9219Z" fill="#95ECFB"/>
+</g>
+<defs>
+<filter id="filter0_f_0_7" x="0" y="-7.15256e-07" width="166.743" height="104.763" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="12" result="effect1_foregroundBlur_0_7"/>
+</filter>
+</defs>
+</svg>

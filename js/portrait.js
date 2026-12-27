@@ -1,0 +1,2 @@
+// The statue in its tile, at any size. Same crop and same sky everywhere, so it reads as one Marco when it moves.
+export const portrait=(s=1,c='')=>`<span class="mk ${c}" style="--s:${s}" aria-hidden="true"><span class="mk1"><span class="mk2"><i class="glow"></i><img src="img/marco/marco.png" alt="" draggable="false"><i class="sky"></i></span><span class="mk3"><img src="img/marco/marco.png" alt="" draggable="false"></span></span></span>`;
